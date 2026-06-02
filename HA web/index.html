@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kim Hân & Quang Anh Wedding Invitation</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#f7f0e8;
+  font-family:Georgia,serif;
+  color:#1D1D3B;
+  overflow-x:hidden;
+}
+.screen{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* COVER */
+.cover{
+  width:100%;
+  max-width:430px;
+  height:100vh;
+  background:url("envelope.png") center/cover no-repeat;
+  position:relative;
+  cursor:pointer;
+  animation:fadeIn 1s ease;
+}
+.pearl-btn{
+  position:absolute;
+  top:34.5%;
+  left:50%;
+  width:70px;
+  height:70px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  cursor:pointer;
+  animation:pearlGlow 2s infinite;
+}
+.tap-text{
+  position:absolute;
+  bottom:7%;
+  width:100%;
+  text-align:center;
+  color:#c7a56e;
+  font-size:13px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.cover.opening{animation:openCover 1.1s ease forwards}
+
+/* MAIN */
+.invitation-page{
+  display:none;
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  background:#f7f0e8;
+  animation:fadeUp 1s ease;
+}
+.invitation-card{
+  width:100%;
+  min-height:100vh;
+  background:url("invitation.png") center top/100% auto no-repeat;
+  padding-top:178%;
+}
+
+/* BUTTON */
+.bottom-buttons{
+  padding:24px 24px 40px;
+}
+.btn{
+  display:block;
+  width:100%;
+  padding:16px;
+  margin-bottom:14px;
+  border-radius:999px;
+  background:#1D1D3B;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  letter-spacing:2px;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  border:none;
+  cursor:pointer;
+}
+
+/* SECTION WITH LACE BG */
+section{
+  margin:24px;
+  padding:70px 34px;
+  min-height:900px;
+  border-radius:32px;
+  background:url("lace-bg.png") center/cover no-repeat;
+  color:#1D1D3B;
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.section-title{
+  text-align:center;
+  font-size:38px;
+  font-style:italic;
+  font-weight:400;
+  color:#1D1D3B;
+  margin:0 0 45px;
+}
+
+/* MAP */
+.location-card{
+  background:rgba(255,255,255,.88);
+  border-radius:24px;
+  padding:22px;
+  text-align:center;
+  border:1px solid #e1d5c4;
+  box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+.location-card h3{
+  font-size:27px;
+  margin:0 0 10px;
+  color:#1D1D3B;
+}
+.location-card p{
+  color:#5f5f69;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+.location-card iframe{
+  width:100%;
+  height:300px;
+  border:0;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+
+/* PROGRAM */
+.timeline{
+  position:relative;
+}
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:70px;
+  top:8px;
+  bottom:10px;
+  width:1px;
+  background:#d7b467;
+}
+.timeline-item{
+  display:grid;
+  grid-template-columns:70px 1fr;
+  gap:24px;
+  margin-bottom:30px;
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s ease;
+  position:relative;
+}
+.timeline-item:before{
+  content:"";
+  position:absolute;
+  left:64px;
+  top:8px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:#d7b467;
+  z-index:2;
+}
+.timeline-item.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.time{
+  font-size:20px;
+  color:#1D1D3B;
+}
+.timeline-item h3{
+  margin:0 0 6px;
+  font-size:21px;
+  color:#1D1D3B;
+}
+.timeline-item p{
+  margin:0;
+  color:#6f6f76;
+  line-height:1.45;
+}
+
+/* RSVP */
+.rsvp-intro{
+  text-align:center;
+  color:#5f5f69;
+  line-height:1.6;
+  margin-bottom:24px;
+}
+.google-form-box{
+  width:100%;
+  background:#fff;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid #ddd2c2;
+  box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+.google-form-box iframe{
+  display:block;
+  width:100%;
+  min-height:950px;
+  border:none;
+}
+
+/* MUSIC */
+.music{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:50px;
+  height:50px;
+  background:#1D1D3B;
+  color:#fff;
+  border-radius:50%;
+  display:none;
+  place-items:center;
+  z-index:99;
+  cursor:pointer;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(45px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes openCover{
+  to{opacity:0;transform:scale(.92)}
+}
+@keyframes pearlGlow{
+  0%,100%{box-shadow:0 0 0 rgba(255,255,255,0)}
+  50%{box-shadow:0 0 45px rgba(255,255,255,.95)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+  <div class="cover" id="cover">
+    <div class="pearl-btn" onclick="openInvitation()"></div>
+    <div class="tap-text">
+      Tap the pearl<br>to open the invitation
+    </div>
+  </div>
+
+  <div class="invitation-page" id="invitation">
+
+    <div class="invitation-card"></div>
+
+    <div class="bottom-buttons">
+      <a class="btn" href="#location">XEM BẢN ĐỒ</a>
+      <a class="btn" href="#program">XEM CHƯƠNG TRÌNH</a>
+      <a class="btn" href="#rsvp">XÁC NHẬN THAM DỰ</a>
+    </div>
+
+    <section id="location">
+      <h2 class="section-title">Địa Điểm Tổ Chức</h2>
+
+      <div class="location-card">
+        <h3>Hotel Nikko Saigon</h3>
+
+        <p>
+          235 Nguyễn Văn Cừ,<br>
+          Phường Nguyễn Cư Trinh,<br>
+          Quận 1, TP. Hồ Chí Minh
+        </p>
+
+        <iframe
+          src="https://www.google.com/maps?q=Hotel+Nikko+Saigon&output=embed"
+          loading="lazy">
+        </iframe>
+
+        <a
+          class="btn"
+          href="https://maps.google.com/?q=Hotel+Nikko+Saigon"
+          target="_blank">
+          MỞ GOOGLE MAPS
+        </a>
+      </div>
+    </section>
+
+    <section id="program">
+      <h2 class="section-title">Chương Trình Tiệc Cưới</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="time">17:00</div>
+          <div>
+            <h3>Đón Tiếp Khách Mời</h3>
+            <p>Kính mời Quý khách đến sảnh tiệc và lưu lại những khoảnh khắc đầu tiên cùng cô dâu chú rể.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time">17:45</div>
+          <div>
+            <h3>Khai Mạc Tiệc Cưới</h3>
+            <p>Quý khách ổn định chỗ ngồi và cùng nâng ly chúc mừng ngày vui của hai gia đình.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time">18:00</div>
+          <div>
+            <h3>Nghi Thức Thành Hôn</h3>
+            <p>Lễ ra mắt cô dâu chú rể, phát biểu hai gia đình và nghi thức cắt bánh cưới.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time">18:30</div>
+          <div>
+            <h3>Tiệc Chiêu Đãi</h3>
+            <p>Thưởng thức các món ăn và chung vui cùng gia đình, bạn bè.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time">20:00</div>
+          <div>
+            <h3>Giao Lưu & Chụp Hình</h3>
+            <p>Cô dâu chú rể gửi lời cảm ơn và lưu giữ những khoảnh khắc đáng nhớ cùng Quý khách.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time">21:00</div>
+          <div>
+            <h3>Bế Mạc</h3>
+            <p>Trân trọng cảm ơn sự hiện diện của Quý khách trong ngày trọng đại của chúng tôi.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <h2 class="section-title">Xác Nhận Tham Dự</h2>
+
+      <p class="rsvp-intro">
+        Chúng tôi rất hân hạnh được đón tiếp Quý khách trong ngày trọng đại.
+      </p>
+
+      <div class="google-form-box">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLScxitjeqTZYl_69SrT2it4yxEqftWwntgFkrSieUlK0Tor7sQ/viewform?embedded=true"
+          width="100%"
+          height="950"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0">
+          Đang tải…
+        </iframe>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="music" id="music">🔊</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openInvitation(){
+  const cover=document.getElementById("cover");
+  const invitation=document.getElementById("invitation");
+  const music=document.getElementById("music");
+  const bgMusic=document.getElementById("bgMusic");
+
+  cover.classList.add("opening");
+
+  setTimeout(()=>{
+    cover.style.display="none";
+    invitation.style.display="block";
+    music.style.display="grid";
+    bgMusic.play().catch(()=>{});
+  },900);
+}
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:.2});
+
+document.querySelectorAll("section,.timeline-item").forEach(item=>{
+  observer.observe(item);
+});
+
+document.getElementById("music").onclick=function(){
+  const bgMusic=document.getElementById("bgMusic");
+
+  if(bgMusic.paused){
+    bgMusic.play();
+    this.textContent="🔊";
+  }else{
+    bgMusic.pause();
+    this.textContent="🔇";
+  }
+};
+</script>
+
+</body>
+</html>
